@@ -1,0 +1,115 @@
+---
+title: "Deploying Soumyajit Landing Pages to Production"
+sidebarTitle: "Overview"
+description: "Build the Soumyajit Landing Pages React app for production and understand the output, environment variables, and hosting options."
+---
+
+Because Soumyajit Landing Pages is a standard Create React App project (powered by `react-scripts 5.0.0`), getting it production-ready is a single command. Running `npm run build` invokes Babel and Webpack in production mode, minifies all JavaScript and CSS, and writes the fully self-contained static site to the `build/` directory — no server-side runtime required. Any host that can serve static files can run this template.
+
+## Building for production
+
+<Steps>
+  <Step title="Run the production build">
+    From the project root, execute the build script:
+
+    ```bash
+    npm run build
+    ```
+
+    Create React App runs Babel to transpile modern JavaScript, Webpack to bundle and tree-shake modules, and applies production-mode minification and chunk-hashing to all JS and CSS outputs. The compiled artefacts are written to the `build/` directory.
+  </Step>
+
+  <Step title="Inspect the build output">
+    After a successful build the `build/` directory contains everything the browser needs:
+
+    - `build/index.html` — the single HTML entry point with injected script and link tags.
+    - `build/static/js/` — hashed JS bundles (main chunk, vendors chunk, runtime chunk).
+    - `build/static/css/` — hashed CSS bundles.
+    - `build/static/media/` — imported images and fonts that exceeded the inline threshold.
+    - `build/favicon.png` and other public-folder assets copied verbatim.
+
+    No build step is needed again until you change source files.
+  </Step>
+
+  <Step title="Upload build/ to your static host">
+    Deploy the `build/` directory to any static-file hosting service. Popular choices that work with zero additional configuration include:
+
+    - **Vercel** — automatic CRA detection, HTTPS, and deploy previews.
+    - **Netlify** — drag-and-drop or Git-connected deployments.
+    - **GitHub Pages** — free hosting for public repositories via the `gh-pages` package.
+    - **AWS S3 + CloudFront** — scalable object storage with a global CDN.
+    - **Firebase Hosting** — fast CDN-backed hosting with Firebase integration.
+  </Step>
+</Steps>
+
+## Build output
+
+The directory structure produced by `npm run build` looks like this:
+
+```text
+build/
+├── index.html
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── media/
+└── favicon.png
+```
+
+All filenames inside `static/` include a content hash (e.g. `main.a1b2c3d4.js`) so that browsers cache aggressively and cache-bust automatically on each new deploy.
+
+## Environment variables
+
+Create React App supports environment variables that are embedded into the bundle at **build time**. Every variable must be prefixed with `REACT_APP_` — any other variable is intentionally ignored for security.
+
+```bash .env
+REACT_APP_SITE_NAME=My Dental Clinic
+REACT_APP_CONTACT_EMAIL=contact@example.com
+```
+
+Reference them in your source code with `process.env.REACT_APP_SITE_NAME`.
+
+CRA recognises the following files, applied in order of increasing specificity:
+
+| File | When it is loaded |
+|---|---|
+| `.env` | All environments |
+| `.env.local` | All environments, local overrides (not loaded in test) |
+| `.env.development` | `npm start` only |
+| `.env.production` | `npm run build` only |
+
+<Warning>
+  The `.env` and all `.env.local` variants are listed in `.gitignore` and must **never** be committed to version control. Secrets in committed env files become public. Use your hosting provider's secret management (e.g. Vercel Environment Variables) for sensitive values in CI/CD pipelines.
+</Warning>
+
+## Hosting options
+
+<CardGroup cols={2}>
+  <Card title="Vercel" icon="triangle" href="/deployment/vercel">
+    Zero-config deployment with automatic HTTPS and preview URLs — the platform the original template was built for.
+  </Card>
+  <Card title="Netlify" icon="globe" href="https://netlify.com">
+    Drag-and-drop or Git-connected deployments with a generous free tier and built-in form handling.
+  </Card>
+  <Card title="GitHub Pages" icon="github" href="https://pages.github.com">
+    Free hosting for public repos using the `gh-pages` package — ideal if your code is already on GitHub.
+  </Card>
+  <Card title="Firebase Hosting" icon="fire" href="https://firebase.google.com/docs/hosting">
+    Fast CDN-backed hosting with first-class Firebase integration for auth, Firestore, and more.
+  </Card>
+</CardGroup>
+
+## SPA routing
+
+<Warning>
+  Soumyajit Landing Pages uses **React Router DOM v6** for client-side navigation. When a visitor refreshes the page or navigates directly to a deep URL (e.g. `/about`), the host must serve `index.html` for that path instead of returning a 404.
+
+  - **Vercel** — handles this automatically with no extra configuration.
+  - **Netlify** — add a `public/_redirects` file containing `/* /index.html 200`.
+  - **GitHub Pages** — requires a custom 404.html redirect workaround or use of the `HashRouter`.
+  - **Apache / Nginx** — configure a rewrite rule to fall back to `index.html` for unknown paths.
+</Warning>
+
+<Tip>
+  For a complete, step-by-step walkthrough of deploying this template to Vercel — including CLI commands, custom domains, and environment variable setup — see the [Vercel deployment guide](/deployment/vercel).
+</Tip>

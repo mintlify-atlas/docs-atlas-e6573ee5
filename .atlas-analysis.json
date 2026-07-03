@@ -1,0 +1,80 @@
+{
+  "projectType": "frontend",
+  "projectName": "Soumyajit Landing Pages",
+  "projectDescription": "A customizable React.js personal/business landing page template featuring multi-page layout, animated particles background, typewriter effects, project/services showcase, and appointment booking sections.",
+  "theme": "willow",
+  "primaryColor": "#744cfa",
+  "lightColor": null,
+  "darkColor": "#0c0513",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "project-structure"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/branding",
+              "customization/content",
+              "customization/styling"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/navbar",
+              "components/home",
+              "components/services",
+              "components/appointments",
+              "components/footer"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/overview",
+              "deployment/vercel"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-page React.js layout with React Router v6",
+    "Animated particle background via react-tsparticles",
+    "Typewriter effect for dynamic text using typewriter-effect",
+    "Responsive design with React-Bootstrap",
+    "Parallax tilt image effect via react-parallax-tilt",
+    "Preloader animation on initial page load",
+    "PDF resume/document viewer with react-pdf",
+    "Services/treatments showcase with card-based grid layout",
+    "Social media links integration",
+    "Sticky navbar with scroll-based styling",
+    "Smooth scroll-to-top on route change"
+  ],
+  "publicApiSurface": [
+    "Home component — hero section with greeting, name, and typewriter services",
+    "Home2 component — about/intro section with social links",
+    "Type component — configurable typewriter strings array",
+    "Projects/Services component — card grid of services via ProjectCard",
+    "ProjectCards component — props: imgPath, isBlog, title, description, ghLink, demoLink",
+    "About component — appointment/contact info section with AboutCard",
+    "AboutCard component — contact details, call-to-action items",
+    "Navbar component — responsive nav with links to /, /about, /project, /resume",
+    "Footer component — copyright and social icon links",
+    "Particle component — tsparticles background config",
+    "Pre component — preloader with load prop",
+    "ResumeNew component — PDF viewer with download button",
+    "ScrollToTop component — resets scroll position on navigation",
+    "App routes: / (Home), /about (Appointments), /project (Services), /resume (Resume)"
+  ]
+}

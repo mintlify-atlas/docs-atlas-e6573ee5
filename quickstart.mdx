@@ -1,47 +1,94 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Soumyajit Landing Pages"
+sidebarTitle: "Quickstart"
+description: "Clone, install dependencies, and run the Soumyajit Landing Pages React template locally in under 5 minutes with npm."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+This guide takes you from zero to a fully running local development server for Soumyajit Landing Pages. By the end you will have the React app hot-reloading in your browser at `http://localhost:3000`, ready for you to customise the content, colors, and assets to match your own brand.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Prerequisites">
+    Make sure you have **Node.js v16 or later** and **Git** installed globally on your machine before you begin. You can verify both with:
 
     ```bash
-    npm install your-package
+    node -v
     ```
+
+    ```bash
+    git --version
+    ```
+
+    If either command returns a "not found" error, install [Node.js](https://nodejs.org) (which also installs npm) and [Git](https://git-scm.com) before continuing.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+
+  <Step title="Fork or clone the repository">
+    Clone the project from GitHub to your local machine, then move into the new directory:
 
     ```bash
-    your-cli init
+    git clone https://github.com/luislopez-stack/landing-pages.git
     ```
+
+    ```bash
+    cd landing-pages
+    ```
+
+    If you plan to deploy your own version, fork the repository on GitHub first and clone your fork's URL instead — that way you can push changes back to your own account.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+
+  <Step title="Install dependencies">
+    Install all required npm packages. Choose your preferred package manager:
+
+    <CodeGroup>
+      ```bash npm
+      npm install
+      ```
+
+      ```bash yarn
+      yarn
+      ```
+
+      ```bash pnpm
+      pnpm install
+      ```
+    </CodeGroup>
+
+    This pulls in React, React Router, React-Bootstrap, react-tsparticles, typewriter-effect, react-pdf, and all other dependencies listed in `package.json`. The install typically completes in under a minute.
+  </Step>
+
+  <Step title="Start the development server">
+    Launch the app in development mode:
 
     ```bash
-    your-cli start
+    npm start
     ```
+
+    Create React App compiles the project and automatically opens `http://localhost:3000` in your default browser. The server watches every file in `src/` — any change you save triggers an instant hot-reload so you see updates without refreshing manually.
+  </Step>
+
+  <Step title="Build for production">
+    When you are ready to deploy, generate an optimised production build:
+
+    ```bash
+    npm run build
+    ```
+
+    The compiled output lands in the `build/` folder at the project root. All JavaScript and CSS is minified, tree-shaken, and hashed for long-term caching. Upload the contents of `build/` to any static host — Vercel, Netlify, GitHub Pages, or an S3 bucket.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Available scripts
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+| Script | Description |
+|---|---|
+| `npm start` | Starts the development server on port 3000 with hot-reloading |
+| `npm run build` | Creates an optimised production build in the `build/` directory |
+| `npm test` | Runs the test suite in interactive watch mode using Jest |
+| `npm run eject` | Ejects from Create React App, exposing all config files (irreversible) |
+
+<Warning>
+  Running `npm run eject` permanently copies all of Create React App's internal Webpack, Babel, and ESLint configuration into your project. This action **cannot be undone**. Only eject if you need advanced build customisation that cannot be achieved through supported CRA overrides or a tool like CRACO.
+</Warning>
+
+<Tip>
+  With the dev server running, your next step is personalising the site's text, images, and colors. See the [Content Customisation](/customization/content) guide to update the typewriter strings, services cards, and about page copy without touching any component logic.
 </Tip>

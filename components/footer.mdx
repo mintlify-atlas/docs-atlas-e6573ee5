@@ -1,0 +1,165 @@
+---
+title: "Footer Component: Copyright and Social Icons"
+sidebarTitle: "Footer"
+description: "The Footer component displays copyright info with the current year and social media icon links for GitHub, Twitter, LinkedIn, and Instagram."
+---
+
+The `Footer` component sits at the bottom of every page and is rendered once inside `App.js`, outside the `<Routes>` block, so it appears on all routes automatically. Its file lives at `src/components/Footer.js`. The component auto-computes the current calendar year using `new Date().getFullYear()`, so the copyright notice never goes stale.
+
+## Structure
+
+The footer uses a single Bootstrap `<Container fluid>` with one `<Row>` split across three equal `md={4}` columns:
+
+```jsx src/components/Footer.js
+function Footer() {
+  let date = new Date();
+  let year = date.getFullYear();
+
+  return (
+    <Container fluid className="footer">
+      <Row>
+        <Col md="4" className="footer-copywright">
+          <h3>Designed and Developed by </h3>
+        </Col>
+        <Col md="4" className="footer-copywright">
+          <h3>Copyright © {year} LZ</h3>
+        </Col>
+        <Col md="4" className="footer-body">
+          {/* social icons */}
+        </Col>
+      </Row>
+    </Container>
+  );
+}
+```
+
+| Column | Content |
+|---|---|
+| Left (`footer-copywright`) | Static heading: "Designed and Developed by" |
+| Center (`footer-copywright`) | Auto-generated copyright line: © {year} LZ |
+| Right (`footer-body`) | Row of four social icon anchor links |
+
+## Social icons
+
+The four icons are rendered as a `<ul className="footer-icons">` list. Each `href` is currently an empty string and must be filled in before going live:
+
+```jsx src/components/Footer.js
+<ul className="footer-icons">
+  <li className="social-icons">
+    <a href="" style={{ color: "white" }} target="_blank" rel="noopener noreferrer">
+      <AiFillGithub />
+    </a>
+  </li>
+  <li className="social-icons">
+    <a href="" style={{ color: "white" }} target="_blank" rel="noopener noreferrer">
+      <AiOutlineTwitter />
+    </a>
+  </li>
+  <li className="social-icons">
+    <a href="" style={{ color: "white" }} target="_blank" rel="noopener noreferrer">
+      <FaLinkedinIn />
+    </a>
+  </li>
+  <li className="social-icons">
+    <a href="" style={{ color: "white" }} target="_blank" rel="noopener noreferrer">
+      <AiFillInstagram />
+    </a>
+  </li>
+</ul>
+```
+
+Replace each `href=""` with the appropriate profile URL:
+
+| Icon component | Network | href to fill in |
+|---|---|---|
+| `AiFillGithub` | GitHub | Your GitHub profile URL, e.g. `https://github.com/your-username` |
+| `AiOutlineTwitter` | Twitter / X | Your Twitter profile URL, e.g. `https://twitter.com/your-handle` |
+| `FaLinkedinIn` | LinkedIn | Your LinkedIn profile URL, e.g. `https://linkedin.com/in/your-profile` |
+| `AiFillInstagram` | Instagram | Your Instagram profile URL, e.g. `https://instagram.com/your-handle` |
+
+## Updating copyright
+
+The year is generated dynamically — no manual updates are ever needed:
+
+```jsx src/components/Footer.js
+let date = new Date();
+let year = date.getFullYear();
+
+// Used in JSX:
+<h3>Copyright © {year} LZ</h3>
+```
+
+To change the initials `LZ` to your own name or brand, replace `LZ` with any string. For example:
+
+```jsx src/components/Footer.js
+<h3>Copyright © {year} Dental Nayelli</h3>
+```
+
+To update the "Designed and Developed by" attribution in the left column, edit the `<h3>` text in the first `<Col>`.
+
+## CSS
+
+The footer's background and text color are controlled by the `.footer` class in `src/style.css`:
+
+```css src/style.css
+.footer {
+  background-color: rgb(10, 4, 22);
+  color: white !important;
+}
+```
+
+To change the footer background, update the `background-color` value. To use a solid brand color, try:
+
+```css src/style.css
+.footer {
+  background-color: #744cfa;
+  color: white !important;
+}
+```
+
+---
+
+## Resume / ResumeNew component
+
+The Resume page is served at the `/resume` route and is implemented in `src/components/Resume/ResumeNew.js`. It renders a PDF inline using the `react-pdf` library.
+
+**How it works:**
+
+- `pdfjs.GlobalWorkerOptions.workerSrc` is set to the `pdfjs-dist` CDN worker so the PDF engine loads without a local build step.
+- A `width` state variable is initialized to `window.innerWidth` and a `resize` event listener keeps it in sync.
+- The `width` value controls the `scale` prop passed to `<Page>`: **1.7** for desktop viewports and **0.6** for narrow (mobile) screens, ensuring the PDF is readable at any size.
+- The PDF source is imported directly from `src/Assets/Soumyajit_Behera-BIT_MESRA.pdf`.
+
+**Swapping the PDF:**
+
+Replace the file at `src/Assets/Soumyajit_Behera-BIT_MESRA.pdf` with your own CV or document — keeping the same filename — **or** update the import at the top of `ResumeNew.js`:
+
+```jsx src/components/Resume/ResumeNew.js
+// Before
+import pdf from "../../Assets/Soumyajit_Behera-BIT_MESRA.pdf";
+
+// After — point to your own file
+import pdf from "../../Assets/your-cv.pdf";
+```
+
+**Download button:**
+
+The page also renders a download anchor so visitors can save the PDF locally:
+
+```jsx src/components/Resume/ResumeNew.js
+<a href={pdf} download="your-file.pdf">
+  <Button variant="primary">
+    Download CV
+  </Button>
+</a>
+```
+
+Update the `download` attribute value to set the filename suggested to the browser when the user clicks the button.
+
+<Note>
+  The `/resume` route is linked from the **Resumen** nav item in the Navbar, but that link currently uses an external `href=""` instead of a React Router `<Link to="/resume">`. See the [Navbar docs](/components/navbar) for instructions on switching it to an internal link.
+</Note>
+
+<Tip>
+  See [/customization/content](/customization/content) for a complete checklist of all `href=""` locations that need updating — including the four social links in both `Footer.js` and `Home2.js`.
+</Tip>
