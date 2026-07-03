@@ -126,7 +126,7 @@ The Resume page is served at the `/resume` route and is implemented in `src/comp
 **How it works:**
 
 - `pdfjs.GlobalWorkerOptions.workerSrc` is set to the `pdfjs-dist` CDN worker so the PDF engine loads without a local build step.
-- A `width` state variable is initialized to `window.innerWidth` and a `resize` event listener keeps it in sync.
+- A `width` state variable is initialized to `1200` and set to `window.innerWidth` once on mount via a `useEffect` with an empty dependency array. There is no resize event listener — the value is read a single time when the component first renders.
 - The `width` value controls the `scale` prop passed to `<Page>`: **1.7** for desktop viewports and **0.6** for narrow (mobile) screens, ensuring the PDF is readable at any size.
 - The PDF source is imported directly from `src/Assets/Soumyajit_Behera-BIT_MESRA.pdf`.
 
@@ -144,17 +144,21 @@ import pdf from "../../Assets/your-cv.pdf";
 
 **Download button:**
 
-The page also renders a download anchor so visitors can save the PDF locally:
+The page renders two identical download buttons — one above and one below the inline PDF viewer — so visitors can open the CV without scrolling. Each button uses `href={pdf}` and `target="_blank"` to open the PDF in a new browser tab:
 
 ```jsx src/components/Resume/ResumeNew.js
-<a href={pdf} download="your-file.pdf">
-  <Button variant="primary">
-    Download CV
-  </Button>
-</a>
+<Button
+  variant="primary"
+  href={pdf}
+  target="_blank"
+  style={{ maxWidth: "250px" }}
+>
+  <AiOutlineDownload />
+  &nbsp;Download CV
+</Button>
 ```
 
-Update the `download` attribute value to set the filename suggested to the browser when the user clicks the button.
+There is no `download` attribute and no wrapping `<a>` tag. The Bootstrap `<Button>` renders directly as an anchor when given an `href` prop, and `target="_blank"` causes the PDF to open in a new tab rather than triggering a file download prompt.
 
 <Note>
   The `/resume` route is linked from the **Resumen** nav item in the Navbar, but that link currently uses an external `href=""` instead of a React Router `<Link to="/resume">`. See the [Navbar docs](/components/navbar) for instructions on switching it to an internal link.
